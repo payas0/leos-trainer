@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de" data-theme="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leos Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+      <div>
+        <h1 data-i18n="app.title">Leos Trainer</h1>
+        <p data-i18n="app.tagline">Mengen zeichnen, Schritt für Schritt</p>
+      </div>
+    </div>
+    <span class="topbar-spacer"></span>
+    <div class="seg" id="langSeg" role="group" data-i18n-label="lang.label">
+      <button type="button" data-lang="de" aria-pressed="true">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" data-i18n-label="theme.label">◐</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="train" aria-selected="true" data-i18n="tab.train">Üben</button>
+    <button type="button" role="tab" data-tab="free" aria-selected="false" data-i18n="tab.free">Eigene Formel</button>
+    <button type="button" role="tab" data-tab="sheet" aria-selected="false" data-i18n="tab.sheet">Arbeitsblatt</button>
+  </nav>
+
+  <main>
+
+    <section class="panel" id="tab-train" role="tabpanel">
+      <div class="controlbar">
+        <div class="field">
+          <span class="field-label" data-i18n="level.label">Stufe</span>
+          <div class="chips" id="levelChips"></div>
+        </div>
+        <div class="field">
+          <span class="field-label" data-i18n="notation.label">Schreibweise</span>
+          <div class="seg" id="notationSeg">
+            <button type="button" data-notation="school" aria-pressed="true" data-i18n="notation.school">Schule</button>
+            <button type="button" data-notation="keyboard" aria-pressed="false" data-i18n="notation.keyboard">Tastatur</button>
+            <button type="button" data-notation="words" aria-pressed="false" data-i18n="notation.words">Wörter</button>
+          </div>
+        </div>
+        <div class="scoreboard">
+          <span><span data-i18n="streak.label">Serie</span> <b id="streakOut">0</b></span>
+          <span><span data-i18n="streak.best">Rekord</span> <b id="bestOut">0</b></span>
+        </div>
+      </div>
+      <div id="trainCardHost"></div>
+    </section>
+
+    <section class="panel" id="tab-free" role="tabpanel" hidden>
+      <div class="formula-row">
+        <label class="field-label" for="formulaInput" data-i18n="free.label">Deine Formel</label>
+        <input type="text" id="formulaInput" class="formula-input" spellcheck="false"
+               autocomplete="off" autocapitalize="off" value="(A u B)' n C">
+        <div class="keypad" id="keypad"></div>
+        <p class="parse-error" id="parseError" role="status"></p>
+      </div>
+
+      <div id="freeCardHost"></div>
+      <p class="free-equiv" id="freeEquiv" hidden></p>
+
+      <details class="help">
+        <summary data-i18n="free.help">Was darf ich tippen?</summary>
+        <table class="help-table" id="helpTable"></table>
+      </details>
+    </section>
+
+    <section class="panel" id="tab-sheet" role="tabpanel" hidden>
+      <div class="sheet-controls">
+        <label>
+          <span data-i18n="level.label">Stufe</span>
+          <select id="sheetLevel"></select>
+        </label>
+        <label>
+          <span data-i18n="sheet.count">Aufgaben</span>
+          <select id="sheetCount">
+            <option value="6">6</option>
+            <option value="9" selected>9</option>
+            <option value="12">12</option>
+          </select>
+        </label>
+        <label>
+          <input type="checkbox" id="sheetKey" checked>
+          <span data-i18n="sheet.withKey">Lösungsblatt anhängen</span>
+        </label>
+        <button type="button" class="btn" id="btnReroll" data-i18n="sheet.new">Neu würfeln</button>
+        <button type="button" class="btn btn--primary" id="btnPrint" data-i18n="sheet.print">Drucken</button>
+        <span class="hint" data-i18n="sheet.note"></span>
+      </div>
+      <div class="sheet" id="sheetOut"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="src/i18n.js"></script>
+<script src="src/sets.js"></script>
+<script src="src/venn.js"></script>
+<script src="src/generate.js"></script>
+<script src="src/steps-view.js"></script>
+<script src="src/challenge.js"></script>
+<script src="src/worksheet.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
